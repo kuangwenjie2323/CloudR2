@@ -6,5 +6,4 @@ compatibility_date = "2025-10-12"
 binding = "R2"                # 代码里用 env.R2 访问
 bucket_name = "r2-explorer-bucket"
 
-[vars]
-UPLOAD_TOKEN = "change-me-please-very-long-random"
+# Configure UPLOAD_TOKEN as a Cloudflare Pages secret.

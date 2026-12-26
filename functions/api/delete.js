@@ -10,7 +10,7 @@ function getR2(env) {
 
 export const onRequestPost = async ({ request, env }) => {
   const token = request.headers.get("x-auth");
-  if (env.UPLOAD_TOKEN && token !== env.UPLOAD_TOKEN) {
+  if (!env.UPLOAD_TOKEN?.trim() || token !== env.UPLOAD_TOKEN) {
     return new Response(JSON.stringify({ error: "Unauthorized" }), { status: 401 });
   }
   if (!(request.headers.get("content-type") || "").includes("application/json")) {
